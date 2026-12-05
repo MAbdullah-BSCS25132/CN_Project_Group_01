@@ -18,3 +18,7 @@ class ChangePasswordIn(BaseModel):
 
 class ProfileIn(BaseModel):
     phone: str = Field(pattern=r"^\+?[0-9]{7,15}$")
+
+class RecordIn(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    description: str = Field(min_length=1, max_length=5000)

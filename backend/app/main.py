@@ -1,6 +1,7 @@
+
 import socket
 from .responses import ok, error_response
-from .routers import admin, auth, profile
+from .routers import admin, auth, profile, records
 from fastapi import FastAPI, APIRouter, Depends, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -58,5 +59,6 @@ def whoami(request: Request):
 api.include_router(auth.router)
 api.include_router(admin.router)
 api.include_router(profile.router)
+api.include_router(records.router)
 
 app.include_router(api)
