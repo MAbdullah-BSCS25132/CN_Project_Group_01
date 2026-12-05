@@ -1,4 +1,6 @@
 import socket
+from .responses import ok, error_response
+from .routers import admin, auth
 from fastapi import FastAPI, APIRouter, Depends, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -14,17 +16,6 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="AI Image Describer")
 api = APIRouter(prefix="/api/v1")
-
-
-def ok(data=None, message="OK"):
-    return {"success": True, "data": data, "message": message}
-
-
-def error_response(code: int, message: str):
-    return JSONResponse(
-        status_code=code,
-        content={"success": False, "error": {"code": code, "message": message}},
-    )
 
 
 @app.exception_handler(RequestValidationError)
@@ -64,5 +55,7 @@ def whoami(request: Request):
         "type": "local" if is_local else "remote",
     })
 
+api.include_router(auth.router)
+api.include_router(admin.router)
 
 app.include_router(api)
