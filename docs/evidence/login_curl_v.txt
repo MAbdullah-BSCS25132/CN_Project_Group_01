@@ -1,0 +1,26 @@
+Note: Unnecessary use of -X or --request, POST is already inferred.
+*   Trying 127.0.0.1:8000...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8000) from 127.0.0.1 port 43970 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> POST /api/v1/auth/login HTTP/1.1
+> Host: 127.0.0.1:8000
+> User-Agent: curl/8.22.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 52
+> 
+} [52 bytes data]
+* upload completely sent off: 52 bytes
+< HTTP/1.1 200 OK
+< date: Sat, 05 Dec 2026 17:37:55 GMT
+< server: uvicorn
+< content-length: 96
+< content-type: application/json
+< set-cookie: token=[REDACTED]; HttpOnly; Max-Age=1200; Path=/; SameSite=strict
+< 
+{ [96 bytes data]
+100    148 100     96 100     52    380    206                              0100    148 100     96 100     52    380    206                              0100    148 100     96 100     52    380    206                              0
+* Connection #0 to host 127.0.0.1:8000 left intact
+{"success":true,"data":{"id":1,"email":"test@example.com","role":"admin"},"message":"Logged in"}
