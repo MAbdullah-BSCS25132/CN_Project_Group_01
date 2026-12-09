@@ -30,7 +30,10 @@ class ImageDescription(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     title: Mapped[str] = mapped_column(String(200))
     image_filename: Mapped[str] = mapped_column(String(255))
+    
     description: Mapped[str] = mapped_column(Text)
+    category: Mapped[str] = mapped_column(String(50), default="other")
+    contact_phone_encrypted: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     owner: Mapped["User"] = relationship(back_populates="images")

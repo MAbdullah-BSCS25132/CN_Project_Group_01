@@ -1,4 +1,5 @@
 
+import RecordsView from './views/RecordsView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { auth, loadUser } from './auth'
 
@@ -31,6 +32,11 @@ const router = createRouter({
       component: ChangePassword,
       meta: { requiresAuth: true },
     },
+    {
+      path: '/records',
+      component: RecordsView,
+      meta: { requiresAuth: true },
+    },
   ],
 })
 
@@ -49,4 +55,3 @@ router.beforeEach(async (to) => {
 })
 
 export default router
-

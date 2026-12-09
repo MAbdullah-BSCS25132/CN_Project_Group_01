@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel, EmailStr, Field
 
 
@@ -21,4 +22,6 @@ class ProfileIn(BaseModel):
 
 class RecordIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
+    category: Literal["photo", "document", "screenshot", "other"] = "other"
     description: str = Field(min_length=1, max_length=5000)
+    contact_phone: str | None = Field(default=None, pattern=r"^\+?[0-9]{7,15}$")

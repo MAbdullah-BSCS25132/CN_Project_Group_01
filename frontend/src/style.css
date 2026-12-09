@@ -94,3 +94,7 @@ button:disabled {
 a {
   color: #2563eb;
 }
+
+select { width: 100%; padding: .5rem; margin-top: .25rem; }
+.record { margin-top: .8rem; }
+.record button { margin-top: .5rem; }

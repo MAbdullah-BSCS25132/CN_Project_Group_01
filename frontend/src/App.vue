@@ -17,6 +17,7 @@ async function handleLogout() {
 
     <template v-if="auth.user">
       <span>{{ auth.user.email }} ({{ auth.user.role }})</span>
+      <RouterLink to="/records">Records</RouterLink>
       <RouterLink to="/password">Change Password</RouterLink>
       <button @click="handleLogout">Logout</button>
     </template>
