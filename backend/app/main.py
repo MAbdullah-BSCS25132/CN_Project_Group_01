@@ -46,15 +46,19 @@ def health(db: Session = Depends(get_db)):
     return ok({"hostname": socket.gethostname(), "ip": SERVER_IP, "database": db_ok})
 
 
+
 @api.get("/whoami")
 def whoami(request: Request):
     client_ip = request.client.host
     is_local = client_ip in ("127.0.0.1", "::1", SERVER_IP)
     return ok({
         "client_ip": client_ip,
+        "x_real_ip": request.headers.get("x-real-ip"),
+        "x_forwarded_for": request.headers.get("x-forwarded-for"),
         "server_ip": SERVER_IP,
         "type": "local" if is_local else "remote",
     })
+
 
 api.include_router(auth.router)
 api.include_router(admin.router)
