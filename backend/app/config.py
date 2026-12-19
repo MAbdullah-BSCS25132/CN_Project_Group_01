@@ -10,3 +10,7 @@ COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
 JWT_SECRET = os.environ["JWT_SECRET"]
 FERNET_KEY = os.environ["FERNET_KEY"]
 JWT_EXPIRE_MINUTES = 20
+
+UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", str(Path(__file__).resolve().parent.parent / "uploads")))
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+

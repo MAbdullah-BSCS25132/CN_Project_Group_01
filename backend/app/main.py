@@ -1,7 +1,7 @@
 
 import socket
 from .responses import ok, error_response
-from .routers import admin, auth, profile, records
+from .routers import admin, auth, describe, profile, records
 from fastapi import FastAPI, APIRouter, Depends, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -64,5 +64,6 @@ api.include_router(auth.router)
 api.include_router(admin.router)
 api.include_router(profile.router)
 api.include_router(records.router)
+api.include_router(describe.router)
 
 app.include_router(api)

@@ -2,6 +2,8 @@ from cryptography.fernet import InvalidToken
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from fastapi.responses import FileResponse
+from ..config import UPLOAD_DIR
 
 from ..database import get_db
 from ..deps import get_current_user
@@ -26,6 +28,8 @@ def record_out(r: ImageDescription) -> dict:
         "category": r.category,
         "description": r.description,
         "contact_phone": phone,
+        "prompt": r.prompt,
+        "image_url": f"/api/v1/records/{r.id}/image" if r.image_filename else None,
         "created_at": r.created_at.isoformat(),
     }
 
@@ -70,6 +74,17 @@ def read_record(record_id: int, user: User = Depends(get_current_user),
                 db: Session = Depends(get_db)):
     return ok(record_out(get_allowed(db, record_id, user)))
 
+@router.get("/{record_id}/image")
+def record_image(record_id: int, user: User = Depends(get_current_user),
+                 db: Session = Depends(get_db)):
+    rec = get_allowed(db, record_id, user)
+    if not rec.image_filename:
+        raise HTTPException(404, "No image")
+    path = UPLOAD_DIR / rec.image_filename
+    if not path.is_file():
+        raise HTTPException(404, "Image file missing")
+    return FileResponse(path, media_type=rec.mime_type or "application/octet-stream",
+                        headers={"X-Content-Type-Options": "nosniff"})
 
 @router.put("/{record_id}")
 def update_record(record_id: int, body: RecordIn, user: User = Depends(get_current_user),
@@ -84,6 +99,10 @@ def update_record(record_id: int, body: RecordIn, user: User = Depends(get_curre
 @router.delete("/{record_id}")
 def delete_record(record_id: int, user: User = Depends(get_current_user),
                   db: Session = Depends(get_db)):
-    db.delete(get_allowed(db, record_id, user))
+    rec = get_allowed(db, record_id, user)
+    filename = rec.image_filename
+    db.delete(rec)
     db.commit()
+    if filename:
+        (UPLOAD_DIR / filename).unlink(missing_ok=True)
     return ok(None, "Record deleted")
