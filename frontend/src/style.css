@@ -1,100 +1,77 @@
 
-* {
-  box-sizing: border-box;
+:root {
+  --navy: #0f172a;
+  --navy-2: #1e293b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
+* { box-sizing: border-box; }
+html, body { margin: 0; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6f9;
-  color: #1f2937;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+a { color: var(--primary); }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
 
-nav {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 16px 8%;
-  background: #172554;
-  color: white;
+/* buttons */
+button, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .6rem 1.1rem; border-radius: 10px; border: 1px solid transparent;
+  font: inherit; font-weight: 600; font-size: .95rem; text-decoration: none;
+  background: var(--primary); color: #fff; cursor: pointer;
+  transition: background .15s, transform .05s, box-shadow .15s;
 }
+button:hover, .btn:hover { background: var(--primary-dark); }
+button:active, .btn:active { transform: translateY(1px); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: #f1f5f9; }
+.btn-danger { background: #fff; color: var(--danger); border-color: #fecaca; }
+.btn-danger:hover { background: #fef2f2; }
+.btn-lg { padding: .85rem 1.5rem; font-size: 1rem; border-radius: 12px; }
 
-nav a {
-  color: white;
-  text-decoration: none;
+/* forms */
+label { display: block; margin-top: 1rem; font-size: .875rem; font-weight: 600; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: .4rem; padding: .65rem .8rem;
+  font: inherit; color: var(--text); background: #fff;
+  border: 1px solid var(--border); border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s;
 }
-
-nav a:hover {
-  text-decoration: underline;
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
 }
+textarea { resize: vertical; }
+form button[type="submit"] { margin-top: 1.4rem; width: 100%; }
 
-nav button {
-  margin-left: auto;
+/* cards and messages */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow);
 }
+.card h2 { margin-top: 0; }
+.card.narrow { max-width: 440px; margin: 2.5rem auto; }
+.error, .ok { padding: .7rem .9rem; border-radius: 10px; font-size: .9rem; margin: 1rem 0 0; }
+.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
 
-.container {
-  width: min(500px, 92%);
-  margin: 50px auto;
-  padding: 28px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px #00000012;
-}
-
-h1 {
-  margin-top: 0;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 15px;
-}
-
-button {
-  padding: 11px 16px;
-  border: 0;
-  border-radius: 6px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-button:hover {
-  background: #1d4ed8;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.error {
-  color: #dc2626;
-}
-
-.success {
-  color: #15803d;
-}
-
-.muted {
-  color: #64748b;
-  font-size: 14px;
-}
-
-a {
-  color: #2563eb;
-}
-
-select { width: 100%; padding: .5rem; margin-top: .25rem; }
-.record { margin-top: .8rem; }
-.record button { margin-top: .5rem; }
+/* records (Records page abhi purani classes use kar raha hai, agle chunk mein badlenge) */
+.record { margin-top: 1rem; }
+.record button { margin-top: .6rem; }
