@@ -12,7 +12,7 @@ import { auth } from '../auth'
     </p>
     <div class="cta">
       <template v-if="auth.user">
-        <RouterLink to="/records" class="btn btn-primary btn-lg">Open my records</RouterLink>
+        <RouterLink to="/history" class="btn btn-primary btn-lg">Open my history</RouterLink>
       </template>
       <template v-else>
         <RouterLink to="/register" class="btn btn-primary btn-lg">Create free account</RouterLink>

@@ -1,5 +1,5 @@
 
-import RecordsView from './views/RecordsView.vue'
+import HistoryView from './views/HistoryView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { auth, loadUser } from './auth'
 
@@ -33,9 +33,13 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
-      path: '/records',
-      component: RecordsView,
+      path: '/history',
+      component: HistoryView,
       meta: { requiresAuth: true },
+    },
+    {
+      path: '/records',
+      redirect: '/history',
     },
   ],
 })
