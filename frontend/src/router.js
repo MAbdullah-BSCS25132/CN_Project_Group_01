@@ -1,5 +1,6 @@
 
 import HistoryView from './views/HistoryView.vue'
+import DescribeView from './views/DescribeView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { auth, loadUser } from './auth'
 
@@ -30,6 +31,11 @@ const router = createRouter({
       path: '/password',
       name: 'password',
       component: ChangePassword,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/describe',
+      component: DescribeView,
       meta: { requiresAuth: true },
     },
     {

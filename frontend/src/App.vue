@@ -25,6 +25,7 @@ async function doLogout() {
       <nav class="links">
         <RouterLink to="/">Home</RouterLink>
         <template v-if="auth.user">
+          <RouterLink to="/describe">Describe</RouterLink>
           <RouterLink to="/history">History</RouterLink>
           <RouterLink to="/password">Change password</RouterLink>
         </template>

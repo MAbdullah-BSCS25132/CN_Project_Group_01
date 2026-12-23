@@ -12,7 +12,8 @@ import { auth } from '../auth'
     </p>
     <div class="cta">
       <template v-if="auth.user">
-        <RouterLink to="/history" class="btn btn-primary btn-lg">Open my history</RouterLink>
+        <RouterLink to="/describe" class="btn btn-primary btn-lg">Describe an image</RouterLink>
+        <RouterLink to="/history" class="btn btn-lg ghost">My history</RouterLink>
       </template>
       <template v-else>
         <RouterLink to="/register" class="btn btn-primary btn-lg">Create free account</RouterLink>
