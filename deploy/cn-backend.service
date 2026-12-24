@@ -7,7 +7,7 @@ Requires=postgresql.service
 [Service]
 User=student
 WorkingDirectory=/opt/cn-app/backend
-ExecStart=/opt/cn-app/backend/.venv/bin/gunicorn app.main:app -k uvicorn_worker.UvicornWorker -w 2 -b 192.168.32.20:8000 --access-logfile -
+ExecStart=/opt/cn-app/backend/.venv/bin/gunicorn app.main:app -k uvicorn_worker.UvicornWorker -w 2 -b 192.168.32.20:8000 --access-logfile - --forwarded-allow-ips=192.168.32.10
 Restart=always
 RestartSec=3
 
