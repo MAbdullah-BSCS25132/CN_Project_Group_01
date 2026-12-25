@@ -8,7 +8,11 @@ export async function api(path, { method = 'GET', body } = {}) {
   let data = null
   try { data = await res.json() } catch { /* body khali ho sakti hai */ }
   if (!res.ok) {
-    const err = new Error(data?.error?.message || `Request failed (${res.status})`)
+    const msg =
+      res.status === 429
+        ? 'Too many attempts. Please wait a minute and try again.'
+        : data?.error?.message || `Request failed (${res.status})`
+    const err = new Error(msg)
     err.status = res.status
     throw err
   }
