@@ -1,0 +1,12 @@
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-26 00:37 +0500
+Nmap scan report for 192.168.32.20
+Host is up (0.00048s latency).
+
+PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   filtered http
+443/tcp  filtered https
+5432/tcp filtered postgresql
+8000/tcp filtered http-alt
+
+Nmap done: 1 IP address (1 host up) scanned in 5.71 seconds
