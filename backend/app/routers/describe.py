@@ -1,4 +1,5 @@
 
+import logging
 import uuid
 from typing import Literal
 
@@ -8,7 +9,7 @@ from sqlalchemy.orm import Session
 from ..config import UPLOAD_DIR
 from ..database import get_db
 from ..deps import get_current_user
-from ..describer import describe_image
+from ..describer import DescriberError, describe_image
 from ..models import ImageDescription, User
 from ..responses import ok
 from .records import record_out
@@ -45,7 +46,14 @@ def describe(
         raise HTTPException(400, "Unsupported image. Use JPEG, PNG or WEBP.")
     mime, ext = kind
 
-    answer = describe_image(data, mime, prompt, detail)
+    try:
+        answer = describe_image(data, mime, prompt, detail)
+    except DescriberError as e:
+        logging.getLogger("uvicorn.error").warning("Describer failed: %s", e)
+        raise HTTPException(
+            503,
+            "The AI model is not available right now. Please try again.",
+        )
 
     filename = f"{uuid.uuid4().hex}{ext}"
     path = UPLOAD_DIR / filename

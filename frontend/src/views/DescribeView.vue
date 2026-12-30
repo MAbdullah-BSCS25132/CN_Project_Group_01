@@ -41,6 +41,27 @@ function pickFile(e) {
   preview.value = URL.createObjectURL(f)
 }
 
+async function shrink(f, max = 1024) {
+  const bmp = await createImageBitmap(f)
+  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height))
+  if (scale === 1 && f.size < 1_500_000) return f
+
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bmp.width * scale)
+  canvas.height = Math.round(bmp.height * scale)
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height)
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88))
+  if (!blob) throw new Error('Image compression failed')
+
+  return new File([blob], f.name.replace(/\\.\\w+$/, '') + '.jpg', {
+    type: 'image/jpeg',
+  })
+}
+
 function clearFile() {
   if (preview.value) URL.revokeObjectURL(preview.value)
   file.value = null
@@ -81,7 +102,7 @@ async function send() {
   error.value = ''
 
   const form = new FormData()
-  form.append('image', file.value)
+  form.append('image', await shrink(file.value))
   form.append('prompt', text)
   form.append('detail', detail.value)
 

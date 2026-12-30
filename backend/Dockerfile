@@ -14,4 +14,4 @@ RUN useradd --create-home appuser \
 USER appuser
 
 EXPOSE 8000
-CMD ["sh", "-c", "exec gunicorn app.main:app -k uvicorn_worker.UvicornWorker -w 2 -b 0.0.0.0:8000 --forwarded-allow-ips=${FORWARDED_ALLOW_IPS} --access-logfile -"]
+CMD ["sh", "-c", "exec gunicorn app.main:app -k uvicorn_worker.UvicornWorker -w 2 -b 0.0.0.0:8000 --forwarded-allow-ips=${FORWARDED_ALLOW_IPS} --access-logfile - --timeout 300"]
