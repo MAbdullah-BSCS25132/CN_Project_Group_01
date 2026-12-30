@@ -2,7 +2,7 @@
 
 **Network Security, Docker & Submission** | Group 01
 
-[Name, Roll no.] and [Partner name, Roll no.]
+Muhammad Abdullah (BSCS-25132) and Muhammad Masoom (BSCS-25142)
 
 Git repository: https://github.com/MAbdullah-BSCS25132/CN_Project_Group_01
 
@@ -15,6 +15,18 @@ Git repository: https://github.com/MAbdullah-BSCS25132/CN_Project_Group_01
 | VM3 | bscs25132-docker | 192.168.32.30 | Docker Compose deployment |
 
 Host (laptop, admin IP): 192.168.32.1.
+
+
+## 1.1 Application features
+
+The application is an accessibility tool: a logged-in user uploads an image and asks a question, a local vision model (Gemma 4 through Ollama, running on the host) answers, the answer can be read aloud with the browser's speech synthesis, and the image, question and answer are saved per user (the image on disk, the rest in PostgreSQL).
+
+![Describe page with a real answer](evidence/ui_describe_real.png)
+![History with thumbnails](evidence/ui_history_real.png)
+![Model running on CPU](evidence/ollama_ps.png)
+![Friendly error when the model is down (HTTP 503)](evidence/ui_model_down.png)
+
+Design decisions: uploads are checked by their file signature (not the client's Content-Type), stored under server-generated names, served only through an authenticated endpoint, and the model server listens only on the lab-only host IP because Ollama has no authentication.
 
 ## 2. Securing the VMs
 
@@ -125,7 +137,7 @@ Containers: web (nginx:stable), api (python:3.12-slim), db (postgres:16) on the 
 | Name resolution | api.lab.local manually mapped in VM1's /etc/hosts. | Docker embedded DNS (127.0.0.11) resolves service names such as api and db. |
 | Isolation / firewalling | Each VM has its own kernel and UFW firewall rules. | Containers share the host kernel and use namespaces, a Docker bridge network, and Docker-managed iptables rules. |
 | Port exposure | UFW controls access to HTTPS on VM1 and backend port 8000 on VM2. | Only host port 443 is published; API 8000 and database 5432 are internal. |
-| Start-up time and resources | Each VM requires a complete OS boot. Each VM was allocated 2 GB RAM. VM boot time: 0.16 seconds (existing running stack; docker compose up -d). | Docker Compose startup time: 0.16 seconds (existing running stack; docker compose up -d). Total container memory usage: 178.1 MiB total (web: 4.367 MiB, api: 148.8 MiB, db: 24.92 MiB), measured using docker stats.. |
+| Start-up time and resources | Each VM was allocated 2 GB RAM. VM1 boot time: 17.649 seconds; VM2: 24.189 seconds; average: 20.919 seconds. | Fresh Docker Compose startup: 6.273 seconds. Total container memory: 172.736 MiB (web: 3.656 MiB, API: 146.4 MiB, PostgreSQL: 22.68 MiB), measured using docker stats. |
 
 ## 4. Break and fix
 
@@ -224,7 +236,7 @@ Docker also uses MASQUERADE for outbound container traffic so that containers ca
 
 ## 6. Contribution statement
 
-- **MAbdullah-BSCS25132:** Completed the Phase 3 HTTPS/TLS configuration, secure cookie and login rate limiting, UFW firewall configuration and testing, Docker deployment, evidence collection, and Phase 3 report and Q&A documentation.
-- **bscs25142:** Contributed to Phase 2 documentation, including the Phase 2 report, Q1–Q5 answers, and README setup/testing instructions. Phase 3 break-and-fix work and Q5–Q9 contributions are not yet recorded in the commit history.
+- **Muhammad Abdullah (BSCS-25132):** Completed the Phase 3 HTTPS/TLS configuration, secure cookie and login rate limiting, UFW firewall configuration and testing, Docker deployment, evidence collection, and Phase 3 report and Q&A documentation.
+- **Muhammad Masoom (BSCS-25142):** Contributed to Phase 2 documentation, including the Phase 2 report, Q1–Q5 answers, and README setup/testing instructions. Phase 3 break-and-fix work and Q5–Q9 contributions are not yet recorded in the commit history.
 
 The contribution summary is based on the available Git commit history.
